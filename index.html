@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grower Form</title>
+  <style>
+    /* Reset some default styles */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f8;
+      color: #333;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+    }
+
+    /* Form container */
+    form {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 20px 0 10px;
+      color: #34495e;
+      border-bottom: 2px solid #3498db;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    /* Input group */
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus {
+      border-color: #3498db;
+      box-shadow: 0 0 5px rgba(52,152,219,0.4);
+    }
+
+    .input-group label {
+      position: absolute;
+      top: -8px;
+      left: 12px;
+      background: #fff;
+      padding: 0 6px;
+      font-size: 0.9rem;
+      color: #666;
+      pointer-events: none;
+      transition: 0.3s;
+    }
+
+    /* Submit button */
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background: #3498db;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      background: #2980b9;
+    }
+
+    /* Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #3498db;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: #f1f8ff;
+    }
+
+    /* Refresh button */
+    button[onclick] {
+      padding: 10px 20px;
+      background: #2ecc71;
+      border: none;
+      color: #fff;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button[onclick]:hover {
+      background: #27ae60;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      th, td {
+        padding: 10px;
+        font-size: 0.85rem;
+      }
+
+      .input-group input {
+        padding: 12px 10px;
+      }
+
+      .section-title {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 10px; }
+
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead tr {
+        display: none;
+      }
+
+      tr {
+        margin-bottom: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        background: #fff;
+        padding: 10px;
+      }
+
+      td {
+        padding: 8px 10px;
+        text-align: right;
+        position: relative;
+      }
+
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        font-weight: bold;
+        text-transform: capitalize;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Grower Entry Form</h2>
+  <form id="growerForm">
+    <div class="section-title">Grower Details</div>
+
+    <div class="input-group">
+      <input type="text" id="grNumber" name="grNumber" required>
+      <label for="grNumber">GR Number</label>
+    </div>
+
+    <div class="input-group">
+      <input type="date" id="date" name="date" required>
+      <label for="date">Date</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="refParty" name="refParty" required>
+      <label for="refParty">Ref. / Main Party</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="gname" name="gname" required>
+      <label for="gname">Grower Name</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="pno" name="pno" required>
+      <label for="pno">Phone Number</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="location" name="location" required>
+      <label for="location">Address</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="cname" name="cname" required>
+      <label for="cname">Challan Name</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="challanNo" name="challanNo" required>
+      <label for="challanNo">Challan Number</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="khata" name="khata" required>
+      <label for="khata">Khata</label>
+    </div>
+
+    <div class="input-group">
+      <input type="number" id="appleQuantity" name="appleQuantity">
+      <label for="appleQuantity">Apple Quantity (kg)</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="driverName" name="driverName" required>
+      <label for="driverName">Driver Name</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="vehicleNumber" name="vehicleNumber" required>
+      <label for="vehicleNumber">Vehicle Number</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="dcontact" name="dcontact" required>
+      <label for="dcontact">Driver Contact</label>
+    </div>
+
+    <div class="input-group">
+      <input type="datetime-local" id="arrivalTime" name="arrivalTime" required>
+      <label for="arrivalTime">Arrival Date/Time</label>
+    </div>
+
+    <div class="section-title">Storage Details</div>
+
+    <div class="input-group">
+      <input type="text" id="variety" name="variety" required>
+      <label for="variety">Variety</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="storeCrates" name="storeCrates" required>
+      <label for="storeCrates">Store Crates</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="selfCrates" name="selfCrates" required>
+      <label for="selfCrates">Self Crates</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="paties" name="paties">
+      <label for="paties">Paties</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="totalQuality" name="totalQuality" required>
+      <label for="totalQuality">Total Quantity</label>
+    </div>
+
+    <button type="submit">✅ Submit</button>
+  </form>
+
+  <h2>Stored Grower Data</h2>
+  <button onclick="fetchData()">🔄 Refresh Data</button>
+  <table id="dataTable">
+    <thead></thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    // already exist            https://script.google.com/macros/s/AKfycbzfrKr_0Zhkml0Mbh1xz2475_sTZtlioLSKqK0f6hSf7zvWtITMH6zfx1fVkb_MBSDpxQ/exec
+    // https://script.google.com/macros/s/AKfycbx_OVXUN8fJAygCc35T25LiJ_Mf8Dxe1ahccTzTwqgL-UPrc9D2jeATPN88h1jIPzNa/exec
+    const scriptURL = "https://script.google.com/macros/s/AKfycbx_OVXUN8fJAygCc35T25LiJ_Mf8Dxe1ahccTzTwqgL-UPrc9D2jeATPN88h1jIPzNa/exec"; // Replace with your Google Apps Script Web App URL
+
+    document.getElementById("growerForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const formData = Object.fromEntries(new FormData(this).entries());
+
+      await fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(formData)
+      });
+      alert("✅ Data Submitted!");
+      this.reset();
+      fetchData();
+    });
+
+    async function fetchData() {
+      const res = await fetch(scriptURL);
+      const data = await res.json();
+
+      const table = document.getElementById("dataTable");
+      const thead = table.querySelector("thead");
+      const tbody = table.querySelector("tbody");
+
+      tbody.innerHTML = "";
+      thead.innerHTML = "";
+
+      if (data.length > 0) {
+        // Headers
+        const headers = Object.keys(data[0]);
+        thead.innerHTML = "<tr>" + headers.map(h => `<th>${h}</th>`).join("") + "</tr>";
+
+        // Rows
+        data.forEach(row => {
+          const tr = document.createElement("tr");
+          headers.forEach(h => {
+            const td = document.createElement("td");
+            td.textContent = row[h] || "";
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    fetchData(); // auto load data on page load
+  </script>
+</body>
+</html>
